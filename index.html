@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapook Homepage - Ad Focused Layout</title>
+  <style>
+    :root {
+      --green: #11a63a;
+      --green-dark: #08782a;
+      --green-soft: #eaf8ee;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e6e8ec;
+      --bg: #f4f7f6;
+      --white: #ffffff;
+      --ad-bg: #fff7df;
+      --ad-border: #e3a72f;
+      --news: #eaf2ff;
+      --lottery: #fff3cf;
+      --horoscope: #f2e9ff;
+      --ent: #ffeaf2;
+      --sports: #e6f8f5;
+      --food: #fff0e5;
+      --travel: #e9f8ff;
+      --shopping: #ecfff2;
+      --shadow: 0 10px 28px rgba(16, 24, 40, .08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .trendline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .trendline::-webkit-scrollbar { display: none; }
+    .trendline strong { opacity: .95; }
+    .trendline a { opacity: .95; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-main {
+      min-height: 74px;
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 31px;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: -1.2px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green), #8be06c);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(17, 166, 58, .25);
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3f5f7;
+      border: 1px solid #eaecf0;
+      border-radius: 999px;
+      padding: 5px 6px 5px 18px;
+    }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 15px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #bfeac9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .nav {
+      border-top: 1px solid var(--line);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav .container {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #344054;
+    }
+
+    .nav a.active { color: var(--green); }
+
+    .ad {
+      background: var(--ad-bg);
+      border: 1px dashed var(--ad-border);
+      border-radius: var(--radius-lg);
+      color: #8a5a00;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .ad small {
+      display: block;
+      color: #9a6a08;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .top-ad {
+      min-height: 96px;
+      margin: 18px 0;
+    }
+
+    .square-ad {
+      aspect-ratio: 1 / 1;
+      min-height: 260px;
+      padding: 16px;
+    }
+
+    .wide-ad {
+      min-height: 92px;
+      margin: 22px 0;
+    }
+
+    .mobile-ad { display: none; min-height: 64px; margin: 14px 0; }
+
+    .hero-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(320px, .72fr);
+      gap: 18px;
+    }
+
+    .card, .panel, .hero, .shortcut, .story-card, .mission-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 438px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-visual {
+      flex: 1;
+      min-height: 262px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.56), transparent 26%),
+        radial-gradient(circle at 76% 34%, rgba(255,255,255,.28), transparent 24%),
+        linear-gradient(135deg, #075f25, #11a63a 55%, #83dd64);
+      position: relative;
+    }
+
+    .hero-visual::after {
+      content: "Lead Story";
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .94);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .hero-body { padding: 20px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 3.4vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -1.6px;
+      margin-bottom: 10px;
+    }
+
+    .muted { color: var(--muted); line-height: 1.55; }
+
+    .headline-panel { padding: 18px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title h2 {
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: -.5px;
+    }
+
+    .section-title a {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .story-list { display: grid; gap: 12px; }
+
+    .story-row {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .thumb {
+      min-height: 68px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dff7e4, #bcebc7);
+    }
+
+    .story-row h3 {
+      font-size: 15px;
+      line-height: 1.32;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .right-rail {
+      display: grid;
+      gap: 18px;
+    }
+
+    .member-card {
+      padding: 18px;
+      background: linear-gradient(180deg, #fff, #effbf2);
+    }
+
+    .member-card h2 { font-size: 22px; margin-bottom: 8px; }
+
+    .member-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat {
+      border: 1px solid #d7f0dc;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      color: var(--green-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .shortcut-section {
+      margin: 24px 0 30px;
+    }
+
+    .shortcut-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .shortcut-header h2 { margin: 0; font-size: 25px; }
+    .shortcut-header p { margin: 6px 0 0; }
+
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+    }
+
+    .shortcut {
+      min-height: 116px;
+      box-shadow: none;
+      border: 1px solid rgba(16,24,40,.07);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .shortcut:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .shortcut strong { font-size: 16px; line-height: 1.18; }
+    .shortcut span { color: #475467; font-size: 12px; line-height: 1.32; }
+
+    .shortcut.news { background: var(--news); }
+    .shortcut.lottery { background: var(--lottery); }
+    .shortcut.horoscope { background: var(--horoscope); }
+    .shortcut.ent { background: var(--ent); }
+    .shortcut.sports { background: var(--sports); }
+    .shortcut.food { background: var(--food); }
+    .shortcut.travel { background: var(--travel); }
+    .shortcut.shopping { background: var(--shopping); }
+
+    .section { margin: 28px 0; }
+
+    .module {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .module-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 6px solid var(--green);
+    }
+
+    .module-head h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -.6px;
+    }
+
+    .module-head a {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .module-head.news { border-color: #3b82f6; }
+    .module-head.ent { border-color: #ec4899; }
+    .module-head.horo { border-color: #8b5cf6; }
+    .module-head.life { border-color: #f59e0b; }
+    .module-head.sports { border-color: #14b8a6; }
+    .module-head.shopping { border-color: #22c55e; }
+    .module-head.video { border-color: #ef4444; }
+
+    .content-ad-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .story-card {
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+
+    .story-card .thumb {
+      min-height: 132px;
+      border-radius: 0;
+    }
+
+    .story-card-body { padding: 14px; }
+    .story-card h3 { font-size: 16px; line-height: 1.34; margin-bottom: 8px; }
+
+    .editorial-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .feature-card .thumb {
+      min-height: 230px;
+      border-radius: 0;
+    }
+
+    .feature-body { padding: 16px; }
+    .feature-body h3 { font-size: 23px; line-height: 1.24; margin-bottom: 8px; }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .tool-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: #fff;
+    }
+
+    .tool-card.lottery { background: var(--lottery); }
+    .tool-card.horoscope { background: var(--horoscope); }
+
+    .tool-card h3 { font-size: 20px; margin-bottom: 8px; }
+
+    .tool-value {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--green-dark);
+      letter-spacing: -1px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #344054;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-weight: 900;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .commerce-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .product-card .thumb {
+      min-height: 112px;
+      border-radius: 0;
+      background: linear-gradient(135deg, #fff1c2, #d9f7d5);
+    }
+
+    .product-body {
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mission-card {
+      box-shadow: none;
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+
+    .ad-map {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .ad-map-item {
+      border: 1px solid #efd58d;
+      background: #fffaf0;
+      color: #805900;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .ad-map-item span {
+      display: block;
+      color: #9a6a08;
+      font-size: 11px;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 38px;
+      padding: 34px 0 92px;
+      background: #0f172a;
+      color: #d0d5dd;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .footer h3, .footer h4 { color: #fff; }
+    .footer a { display: block; color: #d0d5dd; margin: 8px 0; font-size: 14px; }
+
+    .bottom-nav { display: none; }
+
+    @media (max-width: 1120px) {
+      .hero-shell { grid-template-columns: 1fr; }
+      .right-rail { grid-template-columns: 1fr 300px; }
+      .shortcut-grid { grid-template-columns: repeat(4, 1fr); }
+      .story-grid { grid-template-columns: repeat(3, 1fr); }
+      .commerce-row { grid-template-columns: repeat(3, 1fr); }
+      .ad-map { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .container { width: min(var(--max), calc(100% - 24px)); }
+      .top-date { display: none; }
+      .header-main {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 12px 0;
+      }
+      .logo { font-size: 24px; }
+      .logo-mark { width: 34px; height: 34px; }
+      .search { grid-column: 1 / -1; order: 3; }
+      .login-link { display: none; }
+      .top-ad { display: none; }
+      .mobile-ad { display: grid; }
+      .hero-main,
+      .right-rail,
+      .content-ad-grid,
+      .editorial-layout,
+      .two-col,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .square-ad {
+        width: min(300px, 100%);
+        min-height: 220px;
+        justify-self: center;
+      }
+      .hero { min-height: auto; }
+      .hero-visual { min-height: 220px; }
+      h1 { font-size: 31px; }
+      .shortcut-grid {
+        grid-template-columns: repeat(4, minmax(116px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .shortcut { min-width: 116px; min-height: 108px; }
+      .story-grid { grid-template-columns: repeat(2, 1fr); }
+      .tools-grid { grid-template-columns: 1fr; }
+      .commerce-row {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .product-card { min-width: 165px; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .ad-map { grid-template-columns: 1fr; }
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        background: #fff;
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 24px rgba(16, 24, 40, .08);
+      }
+      .bottom-nav a {
+        padding: 9px 4px 8px;
+        text-align: center;
+        color: #475467;
+        font-size: 11px;
+        font-weight: 900;
+      }
+      .bottom-nav a.active { color: var(--green); }
+    }
+
+    @media (max-width: 520px) {
+      .nav .container { min-height: 42px; gap: 18px; }
+      .btn { padding: 9px 12px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-row { grid-template-columns: 74px 1fr; }
+      .member-stats { grid-template-columns: 1fr 1fr; }
+      .module { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="trendline">
+        <strong>Trending</strong>
+        <a href="#">World Cup 2026</a>
+        <a href="#">Lottery Results</a>
+        <a href="#">Daily Horoscope</a>
+        <a href="#">Celebrity News</a>
+        <a href="#">Travel Deals</a>
+        <a href="#">Gold Price</a>
+      </div>
+      <div class="top-date">Bangkok · Monday, May 25</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-main">
+      <a class="logo" href="#" aria-label="Kapook Home">
+        <span class="logo-mark">K</span>
+        <span>kapook</span>
+      </a>
+      <form class="search">
+        <input type="search" placeholder="Search news, lottery, horoscope, football, movies..." />
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="login-link" href="#">Login</a>
+        <a class="btn secondary" href="#">1,240 pts</a>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="container">
+        <a class="active" href="#">Home</a>
+        <a href="#">News</a>
+        <a href="#">Lottery</a>
+        <a href="#">Horoscope</a>
+        <a href="#">Entertainment</a>
+        <a href="#">Football</a>
+        <a href="#">Movies</a>
+        <a href="#">Music</a>
+        <a href="#">Food</a>
+        <a href="#">Travel</a>
+        <a href="#">Home</a>
+        <a href="#">Auto</a>
+        <a href="#">Health</a>
+        <a href="#">Tech</a>
+        <a href="#">Shopping</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="ad top-ad">Premium Leaderboard Ad <small>970x90 / 970x250 · Highest visibility · Brand awareness</small></div>
+      <div class="ad mobile-ad">Mobile Top Ad <small>320x100 · Mobile homepage inventory</small></div>
+
+      <section class="hero-shell">
+        <div class="hero-main">
+          <article class="hero">
+            <div class="hero-visual"></div>
+            <div class="hero-body">
+              <span class="tag">Homepage Strategy</span>
+              <h1>Kapook as a cleaner, shorter and more commercial life portal.</h1>
+              <p class="muted">This version emphasizes professional ad inventory, clearer content hierarchy, stronger color blocks and a mobile-first information flow.</p>
+            </div>
+          </article>
+
+          <aside class="panel headline-panel">
+            <div class="section-title">
+              <h2>Editor Picks</h2>
+              <a href="#">View all</a>
+            </div>
+            <div class="story-list">
+              <a class="story-row" href="#"><div class="thumb"></div><div><h3>Today’s main national and social issues in one compact list</h3><div class="meta">News · 12 min ago</div></div></a>
+              <a class="story-row" href="#"><div class="thumb"></div><div><h3>Thai lottery tools remain one of the strongest daily traffic drivers</h3><div class="meta">Lottery · 28 min ago</div></div></a>
+              <a class="story-row" href="#"><div class="thumb"></div><div><h3>Celebrity, drama and music updates support social distribution</h3><div class="meta">Entertainment · 48 min ago</div></div></a>
+              <a class="story-row" href="#"><div class="thumb"></div><div><h3>World Cup content hub can become a sponsor-ready event package</h3><div class="meta">Sports · 1 hr ago</div></div></a>
+            </div>
+          </aside>
+        </div>
+
+        <aside class="right-rail">
+          <section class="card member-card">
+            <span class="tag">Member Zone</span>
+            <h2>Daily points & missions</h2>
+            <p class="muted">Bring membership, rewards and brand missions directly into the homepage.</p>
+            <div class="member-stats">
+              <div class="stat"><strong>1,240</strong><span>Points</span></div>
+              <div class="stat"><strong>3</strong><span>Tasks today</span></div>
+            </div>
+            <a class="btn" href="#">Start Missions</a>
+          </section>
+          <div class="ad square-ad">Square Ad <small>300x300 / 300x250 · Right rail · Sponsored content</small></div>
+        </aside>
+      </section>
+
+      <section class="shortcut-section">
+        <div class="shortcut-header">
+          <div>
+            <h2>Quick Access</h2>
+            <p class="muted">Eight high-frequency entrance blocks with stronger color identity.</p>
+          </div>
+        </div>
+        <div class="shortcut-grid">
+          <a class="shortcut news" href="#"><strong>News</strong><span>Breaking & social issues</span></a>
+          <a class="shortcut lottery" href="#"><strong>Lottery</strong><span>Results & lucky numbers</span></a>
+          <a class="shortcut horoscope" href="#"><strong>Horoscope</strong><span>Zodiac, tarot & fortune</span></a>
+          <a class="shortcut ent" href="#"><strong>Entertainment</strong><span>Celebrity, drama & music</span></a>
+          <a class="shortcut sports" href="#"><strong>Football</strong><span>Scores, teams & World Cup</span></a>
+          <a class="shortcut food" href="#"><strong>Food</strong><span>Recipes & restaurants</span></a>
+          <a class="shortcut travel" href="#"><strong>Travel</strong><span>Trips, hotels & guides</span></a>
+          <a class="shortcut shopping" href="#"><strong>Shopping</strong><span>Coupons, deals & picks</span></a>
+        </div>
+      </section>
+
+      <section class="section content-ad-grid">
+        <div class="module">
+          <div class="module-head news">
+            <h2>Today’s Hot Stories</h2>
+            <a href="#">More stories</a>
+          </div>
+          <div class="story-grid">
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">News</span><h3>Clear card rhythm helps reduce homepage length while keeping content density.</h3><div class="meta">3 min read</div></div></article>
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">Trend</span><h3>Trending topics should drive users into deeper channel pages.</h3><div class="meta">Trending</div></div></article>
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">Utility</span><h3>Weather, gold price and lottery links can become daily-use tools.</h3><div class="meta">Daily service</div></div></article>
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">Social</span><h3>Social buzz supports Facebook, TikTok and YouTube traffic return.</h3><div class="meta">Social</div></div></article>
+          </div>
+        </div>
+        <div class="ad square-ad">Square Ad <small>300x300 · After first content module · High attention</small></div>
+      </section>
+
+      <section class="section two-col">
+        <div class="module">
+          <div class="module-head horo">
+            <h2>Lottery & Horoscope</h2>
+            <a href="#">Open tools</a>
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card lottery"><h3>Lottery</h3><p class="muted">Results, lucky numbers and historical statistics.</p><div class="tool-value">LIVE</div></div>
+            <div class="tool-card horoscope"><h3>Horoscope</h3><p class="muted">Daily zodiac, tarot, dreams and personal fortune.</p><div class="tool-value">12</div></div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="module-head ent">
+            <h2>Entertainment</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="story-list">
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Celebrity news and viral drama in a compact news feed</h3><div class="meta">Celebrity</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Movies, music and series updates grouped under one module</h3><div class="meta">Movies & Music</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Korean entertainment can serve as a recurring sub-channel</h3><div class="meta">K-Entertainment</div></div></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad wide-ad">Mid-page Native Ad / Campaign Banner <small>Clearly separated between modules · Better than random ad insertion</small></div>
+
+      <section class="section module">
+        <div class="module-head life">
+          <h2>Lifestyle Channels</h2>
+          <a href="#">View all</a>
+        </div>
+        <div class="tabs">
+          <button class="tab active">Food</button>
+          <button class="tab">Travel</button>
+          <button class="tab">Home</button>
+          <button class="tab">Auto</button>
+          <button class="tab">Health</button>
+          <button class="tab">Tech</button>
+          <button class="tab">Women</button>
+          <button class="tab">Men</button>
+        </div>
+        <div class="editorial-layout">
+          <article class="feature-card">
+            <div class="thumb"></div>
+            <div class="feature-body">
+              <span class="tag">Lifestyle Feature</span>
+              <h3>Tabs shorten the page while preserving Kapook’s multi-channel portal DNA.</h3>
+              <p class="muted">Food, travel, home, auto, health, tech, women and men topics can be grouped without creating an endless homepage.</p>
+            </div>
+          </article>
+          <div class="story-list">
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Restaurant guides and easy cooking ideas</h3><div class="meta">Food</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Domestic and outbound travel recommendations</h3><div class="meta">Travel</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Home decoration, condo and garden topics</h3><div class="meta">Home</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Auto, health, technology, women and men lifestyle content</h3><div class="meta">More lifestyle</div></div></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section content-ad-grid">
+        <div class="module">
+          <div class="module-head sports">
+            <h2>Football & Sports</h2>
+            <a href="#">Sports hub</a>
+          </div>
+          <div class="story-grid">
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">Football</span><h3>Live scores and match previews as high-frequency service content.</h3><div class="meta">Scores</div></div></article>
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">World Cup</span><h3>World Cup 2026 creates a sponsor-ready seasonal package.</h3><div class="meta">Event hub</div></div></article>
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">F1</span><h3>F1 can be developed as a premium interest vertical.</h3><div class="meta">Racing</div></div></article>
+            <article class="story-card"><div class="thumb"></div><div class="story-card-body"><span class="tag">Running</span><h3>Running content can connect online traffic and offline events.</h3><div class="meta">Community</div></div></article>
+          </div>
+        </div>
+        <div class="ad square-ad">Square Ad <small>Sports sponsor · Event package · 300x300</small></div>
+      </section>
+
+      <section class="section module">
+        <div class="module-head shopping">
+          <h2>Kapook Picks</h2>
+          <a href="#">Shop more</a>
+        </div>
+        <div class="tabs">
+          <button class="tab active">Coupons</button>
+          <button class="tab">Flash Sales</button>
+          <button class="tab">Special Offers</button>
+          <button class="tab">Beauty</button>
+          <button class="tab">Fashion</button>
+          <button class="tab">Pets</button>
+          <button class="tab">Food</button>
+          <button class="tab">Electronics</button>
+          <button class="tab">Sports</button>
+        </div>
+        <div class="commerce-row">
+          <a class="product-card" href="#"><div class="thumb"></div><div class="product-body">Daily coupon picks</div></a>
+          <a class="product-card" href="#"><div class="thumb"></div><div class="product-body">Beauty deals</div></a>
+          <a class="product-card" href="#"><div class="thumb"></div><div class="product-body">Electronics offers</div></a>
+          <a class="product-card" href="#"><div class="thumb"></div><div class="product-body">Pet products</div></a>
+          <a class="product-card" href="#"><div class="thumb"></div><div class="product-body">Sports gear</div></a>
+        </div>
+      </section>
+
+      <section class="section two-col">
+        <div class="module">
+          <div class="module-head video">
+            <h2>Video & Social Buzz</h2>
+            <a href="#">Watch more</a>
+          </div>
+          <div class="story-list">
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Short video cards support mobile-first browsing</h3><div class="meta">Video</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Social posts can be repackaged as site traffic drivers</h3><div class="meta">Social Buzz</div></div></a>
+            <a class="story-row" href="#"><div class="thumb"></div><div><h3>Creator partnerships can become curated native content</h3><div class="meta">Creator</div></div></a>
+          </div>
+        </div>
+        <div class="ad square-ad">Square Ad <small>Video sponsorship · Native content · 300x300</small></div>
+      </section>
+
+      <section class="section module">
+        <div class="module-head">
+          <h2>Brand Missions</h2>
+          <a href="#">See all missions</a>
+        </div>
+        <div class="mission-grid">
+          <article class="mission-card"><span class="tag">Mission</span><h3>Read & Earn</h3><p class="muted">Users read sponsor content and receive Kapook points after task completion.</p><a class="btn" href="#">Join</a></article>
+          <article class="mission-card"><span class="tag">Survey</span><h3>Answer & Earn</h3><p class="muted">Brand survey campaigns create measurable leads beyond display ads.</p><a class="btn" href="#">Start</a></article>
+          <article class="mission-card"><span class="tag">Event</span><h3>Predict & Win</h3><p class="muted">Sports and entertainment campaigns drive repeat visits and sharing.</p><a class="btn" href="#">Play</a></article>
+        </div>
+      </section>
+
+      <section class="section module">
+        <div class="module-head">
+          <h2>Homepage Ad Inventory Map</h2>
+          <a href="#">Media kit</a>
+        </div>
+        <p class="muted">A cleaner homepage should also become easier for sales, AdOps and clients to understand.</p>
+        <div class="ad-map">
+          <div class="ad-map-item">Top Leaderboard<span>Brand awareness / homepage takeover</span></div>
+          <div class="ad-map-item">Right Rail Square<span>300x300 / 300x250 display inventory</span></div>
+          <div class="ad-map-item">Mid-page Native<span>Sponsored article / partner content</span></div>
+          <div class="ad-map-item">Mobile In-feed<span>Inserted after content groups, not randomly</span></div>
+          <div class="ad-map-item">Sports Package<span>World Cup / F1 / running sponsorship</span></div>
+          <div class="ad-map-item">Kapook Picks<span>Affiliate and commerce-driven content</span></div>
+          <div class="ad-map-item">Brand Missions<span>Points, survey, content task, lead generation</span></div>
+          <div class="ad-map-item">Video Sponsorship<span>Short video, social buzz, creator partnership</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>kapook</h3>
+        <p>Alternative homepage version: ad-focused, content-structured, color-blocked and RWD-ready.</p>
+      </div>
+      <div>
+        <h4>Core Channels</h4>
+        <a href="#">News</a>
+        <a href="#">Lottery</a>
+        <a href="#">Horoscope</a>
+        <a href="#">Entertainment</a>
+      </div>
+      <div>
+        <h4>Lifestyle</h4>
+        <a href="#">Food</a>
+        <a href="#">Travel</a>
+        <a href="#">Home</a>
+        <a href="#">Auto</a>
+      </div>
+      <div>
+        <h4>Business</h4>
+        <a href="#">Advertise</a>
+        <a href="#">Brand Missions</a>
+        <a href="#">Kapook Picks</a>
+        <a href="#">Partnerships</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile bottom navigation">
+    <a class="active" href="#">Home</a>
+    <a href="#">Hot</a>
+    <a href="#">Lottery</a>
+    <a href="#">Points</a>
+    <a href="#">Menu</a>
+  </nav>
+</body>
+</html>
